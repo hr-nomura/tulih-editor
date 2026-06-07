@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TulihEditor — demo</title>
+
+  <!-- Built stylesheet (run `npm run build` first). No Bootstrap needed. -->
+  <link rel="stylesheet" href="../dist/tulih-editor.css">
+
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { margin-bottom: .25rem; }
+    p.lead { color: #666; margin-top: 0; }
+    section { margin: 2.5rem 0; }
+    h2 { font-size: 1.1rem; border-bottom: 1px solid #eee; padding-bottom: .35rem; }
+    button.demo-btn { margin-top: .75rem; padding: .4rem .8rem; cursor: pointer; }
+    pre.out { background: #f6f6f6; padding: 1rem; border-radius: .5rem; overflow: auto; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <h1>TulihEditor</h1>
+  <p class="lead">A lightweight, dependency-free WYSIWYG editor. This page loads the built UMD bundle.</p>
+
+  <section>
+    <h2>1. Auto-attach (<code>data-tulih-editor</code>)</h2>
+    <textarea data-tulih-editor>&lt;h2&gt;Welcome 👋&lt;/h2&gt;&lt;p&gt;This editor attached automatically. Try the &lt;strong&gt;toolbar&lt;/strong&gt;, select text for the floating toolbar, or paste an image.&lt;/p&gt;</textarea>
+  </section>
+
+  <section>
+    <h2>2. Manual init with options</h2>
+    <textarea id="manual">&lt;p&gt;Initialized with a custom toolbar and height: 240px.&lt;/p&gt;</textarea>
+    <button class="demo-btn" id="dump">Log getContent() / getWordCount()</button>
+    <pre class="out" id="out" hidden></pre>
+  </section>
+
+  <section>
+    <h2>3. Minimal mode (floating toolbar only)</h2>
+    <textarea id="minimal">&lt;p&gt;Select this text to reveal the floating toolbar.&lt;/p&gt;</textarea>
+  </section>
+
+  <!-- Built UMD bundle exposes the global `TulihEditor`. -->
+  <script src="../dist/tulih-editor.umd.js"></script>
+  <script>
+    // The first textarea auto-attaches on DOMContentLoaded. Initialize the others manually.
+    var manual = TulihEditor.attach('#manual', {
+      height: 240,
+      toolbar: [
+        ['block', 'inline', 'align'],
+        ['link', 'image', 'table', 'hr', 'emoji'],
+        ['source', 'history', 'fullscreen'],
+      ],
+    });
+
+    TulihEditor.attach('#minimal', { minimal: true });
+
+    document.getElementById('dump').addEventListener('click', function () {
+      var out = document.getElementById('out');
+      out.hidden = false;
+      out.textContent =
+        'getContent():\n' + manual.getContent() +
+        '\n\nwords: ' + manual.getWordCount() +
+        ' | chars: ' + manual.getCharCount();
+    });
+
+    // Example image upload handler (inlines as data URL here):
+    // TulihEditor.onUploadImage = function (file, cb) {
+    //   var r = new FileReader();
+    //   r.onload = function () { cb(r.result); };
+    //   r.readAsDataURL(file);
+    // };
+  </script>
+</body>
+</html>

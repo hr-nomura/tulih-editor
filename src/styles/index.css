@@ -1,0 +1,6 @@
+/* TulihEditor stylesheet entry. Imported by src/index.ts so the bundler emits a
+ * single dist/tulih-editor.css. `base.css` provides framework-free primitives;
+ * `editor.css` is the editor's own theme/layout. Plugin-specific CSS is injected
+ * at runtime by each plugin. */
+@import './base.css';
+@import './editor.css';
